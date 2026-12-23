@@ -35,10 +35,9 @@ _ARQUIVO_DETECTOR = "face_detection_yunet_2023mar.onnx"
 _ARQUIVO_ANTI_SPOOFING = "minifasnet_v2.onnx"
 
 _FORMATOSACEITOS = {"JPEG", "PNG", "WEBP"}
-_MAX_PIXELS = 40_000_000  # trava de decompression bomb além do limite do PIL
+_MAX_PIXELS = 40_000_000
 _MIN_LADO = 32
 
-# Textos de motivo exibidos no Laboratório (pt-BR, legíveis para humanos).
 _MOTIVO_SEM_ROSTO = "Nenhum rosto detectado na imagem enviada."
 _MOTIVO_MULTIOS = "Múltiplos rostos detectados; envie apenas um rosto."
 _MOTIVO_SEM_ROSTO_FRAMES = "Nenhum rosto detectado nos frames enviados."
@@ -69,9 +68,6 @@ def decodificar_imagem(conteudo: bytes, codigo_erro: str) -> np.ndarray:
             if imagem.width * imagem.height > _MAX_PIXELS:
                 raise ImagemInvalida(codigo_erro, "Imagem excede o limite de pixels.")
             imagem.load()
-            # O PIL não aplica o EXIF de orientação (o cv2.imread aplica);
-            # sem este passo fotos de celular entram rotacionadas e o
-            # detector de rosto não encontra a face de pé.
             imagem = ImageOps.exif_transpose(imagem)
             rgb = np.asarray(imagem.convert("RGB"))
     except ImagemInvalida:
@@ -210,8 +206,6 @@ def prova_de_vida(
     if evidencias.piscadas is not None:
         metricas["piscadas"] = evidencias.piscadas
 
-    # Anti-spoofing em todo frame com rosto detectado (o gate de tamanho fica
-    # por conta de frames_uteis na decisão).
     caminho_anti = _caminho_modelo(settings, _ARQUIVO_ANTI_SPOOFING)
     scores = [
         anti_spoofing.pontuar_frame(frame, rostos[0], caminho_anti)

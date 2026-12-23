@@ -18,7 +18,6 @@ def _criar_engine() -> Engine:
     url = get_settings().database_url
     opcoes: dict = {"pool_pre_ping": True}
     if url.startswith("sqlite"):
-        # SQLite (testes locais): mesma conexão entre threads
         opcoes["connect_args"] = {"check_same_thread": False}
         from sqlalchemy.pool import StaticPool
 

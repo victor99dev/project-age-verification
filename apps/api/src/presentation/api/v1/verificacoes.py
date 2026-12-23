@@ -153,7 +153,6 @@ def revogar_aplicacao(app_id: str, db: Db):
     app = db.get(Aplicacao, app_id)
     if app is None or app_id == DEMO_ID:
         raise HTTPException(404, "Aplicação não encontrada.")
-    # Preserve the technical history and revoke all access to the application.
     app.chave_api_hash = hash_segredo(secrets.token_urlsafe(32))
     app.dominios_autorizados = []
     app.chave_api_prefixo = ""

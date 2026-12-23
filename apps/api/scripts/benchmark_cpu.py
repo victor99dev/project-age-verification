@@ -25,7 +25,6 @@ def synthetic_document(kind: str, born="01/02/1990"):
         ("SEM VALIDADE", (95, 400), 1.4),
     ]:
         cv2.putText(image, text, pos, cv2.FONT_HERSHEY_SIMPLEX, size, (25, 25, 25), 3)
-    # Portrait from the existing authorized test fixture, placed on a fictitious card.
     photo = cv2.imdecode(np.frombuffer(FACE, np.uint8), cv2.IMREAD_COLOR)
     if photo is not None:
         ratio = min(285 / photo.shape[1], 360 / photo.shape[0])

@@ -75,7 +75,6 @@ def _requisição_multipart(
 def main() -> int:
     print(f"Alvo: {BASE}\n")
 
-    # ------------------------------------------------------------------ face
     print("1) POST /api/v1/laboratorio/face (amostra real T1)")
     status, corpo = _requisição_multipart(
         "/api/v1/laboratorio/face", [], [("file", FIXTURES / "image_T1.jpg")]
@@ -97,12 +96,11 @@ def main() -> int:
     status, corpo = _requisição_multipart(
         "/api/v1/laboratorio/face",
         [],
-        [("file", Path(__file__))],  # .py não é imagem
+        [("file", Path(__file__))],
     )
     conferir(status == 422, f"HTTP 422 (obtido {status})")
     conferir(corpo.get("erro") == "imagem_invalida", "codigo imagem_invalida")
 
-    # -------------------------------------------------------------- liveness
     print("\n3) POST /api/v1/laboratorio/liveness (10 frames reais + evidências)")
     status, corpo = _requisição_multipart(
         "/api/v1/laboratorio/liveness",

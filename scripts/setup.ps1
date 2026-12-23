@@ -1,9 +1,3 @@
-# =====================================================================
-# Age Verification POC — setup (Windows PowerShell)
-# Uso: .\scripts\setup.ps1 [-Dev]
-#   -Dev : apenas prepara o ambiente (instala dependências locais)
-#   padrão: prepara e inicia com docker compose up --build
-# =====================================================================
 [CmdletBinding()]
 param(
     [switch]$Dev

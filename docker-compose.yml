@@ -1,15 +1,5 @@
 name: age-verification
 
-# =====================================================================
-# Age Verification POC — execução local única:
-#   docker compose up --build
-#
-# Serviços:
-#   Dashboard  → http://localhost:3000
-#   Demo       → http://localhost:3001
-#   API        → http://localhost:8000  (Swagger: /docs)
-# =====================================================================
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -46,7 +36,6 @@ services:
       JWT_EXPIRACAO_MINUTOS: ${JWT_EXPIRACAO_MINUTOS:-30}
       UPLOAD_TAMANHO_MAX_MB: ${UPLOAD_TAMANHO_MAX_MB:-8}
       RATE_LIMIT_VERIFICACOES_POR_MINUTO: ${RATE_LIMIT_VERIFICACOES_POR_MINUTO:-20}
-      # Laboratório experimental (Fases 2 e 3)
       QUALIDADE_TAMANHO_ROSTO_MIN_PX: ${QUALIDADE_TAMANHO_ROSTO_MIN_PX:-110}
       QUALIDADE_NITIDEZ_MIN: ${QUALIDADE_NITIDEZ_MIN:-40.0}
       QUALIDADE_ILUMINACAO_MIN: ${QUALIDADE_ILUMINACAO_MIN:-45}

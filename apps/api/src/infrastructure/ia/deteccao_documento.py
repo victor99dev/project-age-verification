@@ -11,11 +11,8 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
-# Área mínima do contorno, em fração da imagem, para valer como documento.
 _FRACAO_AREA_MINIMA = 0.20
-# Quantidade de vértices do approxPolyDP.
 _QTD_VERTICES = 4
-# Margem de erro do approxPolyDP (fração do perímetro).
 _EPSILON = 0.02
 
 
@@ -30,10 +27,8 @@ def detectar_e_endireizar(imagem_bgr: np.ndarray) -> tuple[np.ndarray, bool, boo
     area_total = float(altura * largura)
 
     cinza = cv2.cvtColor(imagem_bgr, cv2.COLOR_BGR2GRAY)
-    # Suaviza ruído de textura preservando bordas do documento.
     suave = cv2.GaussianBlur(cinza, (5, 5), 0)
     bordas = cv2.Canny(suave, 50, 150)
-    # Fecha pequenos buracos nas bordas do documento.
     bordas = cv2.dilate(bordas, np.ones((3, 3), np.uint8), iterations=2)
 
     contornos, _ = cv2.findContours(bordas, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
@@ -42,7 +37,7 @@ def detectar_e_endireizar(imagem_bgr: np.ndarray) -> tuple[np.ndarray, bool, boo
     for contorno in contornos:
         area = cv2.contourArea(contorno)
         if area < _FRACAO_AREA_MINIMA * area_total:
-            break  # ordenados por área: os próximos são menores ainda
+            break
         perimetro = cv2.arcLength(contorno, True)
         aproximado = cv2.approxPolyDP(contorno, _EPSILON * perimetro, True)
         if len(aproximado) == _QTD_VERTICES and cv2.isContourConvex(aproximado):
@@ -64,7 +59,6 @@ def detectar_e_endireizar(imagem_bgr: np.ndarray) -> tuple[np.ndarray, bool, boo
                 continue
             return endireitada, True, True
 
-    # Sem quadrilátero plausível: usa a imagem como está.
     return imagem_bgr, False, False
 
 

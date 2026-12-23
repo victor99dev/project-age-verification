@@ -7,7 +7,6 @@ import logging
 import sys
 from datetime import UTC, datetime
 
-# Campos que jamais devem aparecer em logs
 _CAMPOS_PROTEGIDOS = {
     "senha",
     "password",
@@ -47,7 +46,6 @@ def configurar_logging(nivel: str = "INFO") -> None:
     """Configura o logger raiz com saída JSON estruturada em stdout."""
     raiz = logging.getLogger()
     raiz.setLevel(nivel.upper())
-    # Remove handlers duplicados (reload do uvicorn)
     for handler in list(raiz.handlers):
         raiz.removeHandler(handler)
     handler = logging.StreamHandler(sys.stdout)

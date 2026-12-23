@@ -1,7 +1,6 @@
 """Estimativa de idade aparente com o pacote ``age-and-gender`` (MIT, CC0).
 
-O pacote embute exatamente o ``age-v1.onnx`` escolhido em
-``docs/MODEL_SELECTION.md`` e executa o alinhamento oficial (preditor dlib de
+O pacote inclui o modelo ``age-v1.onnx`` e executa o alinhamento oficial (preditor dlib de
 5 pontos, chip 64x64 com padding 0,2) e o pós-processamento legado (média das
 81 classes com pesos ``0.25, 1..80``). Reimplementar isso manualmente só
 introduziria divergência — por isso delegamos ao pacote.
@@ -25,8 +24,6 @@ if TYPE_CHECKING:  # pragma: no cover
 
 _MODELO_NOME = "age-v1.onnx"
 
-# Margem ao redor da caixa do YuNet antes de passar o recorte ao preditor de
-# landmarks do pacote (tolerância documentada em predict_face).
 _MARGEM_RECORTE = 0.15
 
 _modelo: AgeAndGender | None = None
@@ -45,7 +42,7 @@ def _obter_modelo() -> AgeAndGender:
                 from age_and_gender import AgeAndGender
 
                 _modelo = AgeAndGender()
-            except Exception as erro:  # FileNotFoundError/ValueError de recursos
+            except Exception as erro:
                 raise ModeloIndisponivel(
                     f"Modelo de estimativa de idade indisponível: {erro}"
                 ) from erro

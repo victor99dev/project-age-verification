@@ -13,11 +13,6 @@ from dataclasses import dataclass, field
 from datetime import date
 
 
-# ---------------------------------------------------------------------------
-# Erros de negócio
-# ---------------------------------------------------------------------------
-
-
 class ModeloIndisponivel(Exception):
     """Modelo de IA ausente ou falho no servidor (HTTP 503 na apresentação)."""
 
@@ -33,11 +28,6 @@ class ImagemInvalida(Exception):
         super().__init__(detalhe)
         self.codigo = codigo
         self.detalhe = detalhe
-
-
-# ---------------------------------------------------------------------------
-# Tipos
-# ---------------------------------------------------------------------------
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,13 +79,8 @@ class SinaisServidor:
     variacao_boca: float = 0.0
 
 
-# ---------------------------------------------------------------------------
-# Constantes de negócio
-# ---------------------------------------------------------------------------
-
 DESAFIOS_VALIDOS: frozenset[str] = frozenset({"pisque", "vire_cabeca", "abra_boca"})
 
-# Faixas etárias exibidas no Laboratório (mesma convenção do contrato: "25-34").
 FAIXAS_ETARIAS: tuple[tuple[int, int], ...] = (
     (0, 17),
     (18, 24),
@@ -107,10 +92,6 @@ FAIXAS_ETARIAS: tuple[tuple[int, int], ...] = (
     (75, 120),
 )
 
-# Limiares de conclusão de desafio. Os valores vêm da medição no navegador
-# (blendshapes/landmarks) quando há evidências; os de servidor são mais
-# permissivos porque a heurística de fallback é grosseira (10 frames em ~3 s
-# dificilmente captam 3 piscadas completas).
 LIMIAR_PISCADAS_EVIDENCIA = 2
 LIMIAR_PISCADAS_SERVIDOR = 1
 LIMIAR_DESVIO_CABECA_EVIDENCIA = 0.15
@@ -126,11 +107,6 @@ LIMITACOES_PROVA_DE_VIDA: tuple[str, ...] = (
 )
 
 LIMITACAO_IDADE = "Idade aparente estimada por IA; não comprova idade cronológica."
-
-
-# ---------------------------------------------------------------------------
-# Regras puras
-# ---------------------------------------------------------------------------
 
 
 def faixa_etaria(idade: int) -> str:
@@ -233,14 +209,8 @@ def decidir_prova_de_vida(
     if not concluido:
         return "inconclusivo", "desafio_nao_concluido"
     if frames_uteis < total_frames:
-        # Aprova, mas registra que parte da sequência não teve rosto utilizável.
         return "aprovado_experimental", "frames_sem_rosto_ignorados"
     return "aprovado_experimental", None
-
-
-# ---------------------------------------------------------------------------
-# Verificação documental (Fase 4) — regras puras
-# ---------------------------------------------------------------------------
 
 
 class DocumentoInvalido(Exception):
@@ -270,18 +240,15 @@ LIMITACOES_DOCUMENTO: tuple[str, ...] = (
     "do melhor candidato (SFace) têm licença de uso comercial não confirmada.",
 )
 
-# Rótulos de campos por documento (pt-BR, tolerantes a maiúsculas/acentos).
 _ROTULOS_NOME = ("NOME", "NOME COMPLETO")
 _ROTULOS_NASCIMENTO = ("NASCIMENTO", "DATA DE NASCIMENTO", "DT. NASCIMENTO")
 _ROTULOS_NUMERO = ("REGISTRO", "Nº", "N°", "NUMERO", "NÚMERO", "IDENTIDADE", "CTPS")
 _ROTULOS_CPF = ("CPF",)
 
-# Padrões de extração.
 _RE_DATA_BR = re.compile(r"\b(\d{2})[/-](\d{2})[/-](\d{4})\b")
 _RE_CPF = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\b\d{11}\b")
 _RE_NUMERO_DOC = re.compile(r"\b\d{6,12}\b")
 
-# Faixa de anos plausível para data de nascimento (evita pegar "validade").
 _ANO_MIN, _ANO_MAX = 1900, date.today().year
 
 

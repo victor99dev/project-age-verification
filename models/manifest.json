@@ -1,5 +1,4 @@
 {
-  "$comment": "Manifesto dos modelos de IA utilizados pela POC. Os pesos (arquivos binários) NÃO são versionados — apenas este manifesto. Preencher conforme docs/MODEL_SELECTION.md.",
   "atualizado_em": "2026-12-22",
   "modelos": [
     {

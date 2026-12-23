@@ -73,7 +73,6 @@ def gerar(tipo: str, caminho: Path) -> None:
         fonte_titulo = ImageFont.load_default()
         fonte = fonte_titulo
 
-    # Borda forte (facilita a detecção do quadrilátero).
     desenho.rectangle([6, 6, 993, 633], outline=(15, 15, 40), width=6)
     y = 30
     for linha in CABECALHOS[tipo]:
@@ -83,7 +82,6 @@ def gerar(tipo: str, caminho: Path) -> None:
     for linha in CORPOS[tipo]:
         desenho.text((40, y), linha, fill=(10, 10, 10), font=fonte)
         y += 52
-    # Retângulo "foto" fictícia.
     desenho.rectangle([700, 170, 940, 470], fill=(170, 175, 180), outline=(60, 60, 60), width=2)
 
     imagem.save(caminho, quality=95)

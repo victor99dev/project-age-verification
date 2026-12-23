@@ -104,7 +104,6 @@ def pontuar_frame(
     )
     recorte = imagem_bgr[topo : inferior + 1, esquerda : direita + 1]
     recorte = cv2.resize(recorte, (_TAMANHO, _TAMANHO))
-    # BGR float32 0..255 (ver docstring: validado contra as amostras oficiais).
     entrada = recorte.astype(np.float32).transpose(2, 0, 1)[None]
     logits = sessao.run(None, {"input": entrada})[0]
     deslocamento = logits.max(axis=1, keepdims=True)

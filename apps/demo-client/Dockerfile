@@ -1,9 +1,3 @@
-# =====================================================================
-# Site demonstrativo (apps/demo-client) — build multi-stage com nginx
-# Contexto de build: raiz do monorepo (pnpm workspace)
-# =====================================================================
-
-# ---------- Stage 1: dependências + build ----------
 FROM node:22-alpine AS builder
 
 RUN corepack enable
@@ -22,7 +16,6 @@ COPY apps/demo-client apps/demo-client
 COPY packages packages
 RUN pnpm --filter "@age-verification/demo-client..." build
 
-# ---------- Stage 2: nginx ----------
 FROM nginx:1.27-alpine AS runtime
 
 COPY infrastructure/nginx/demo.conf /etc/nginx/conf.d/default.conf

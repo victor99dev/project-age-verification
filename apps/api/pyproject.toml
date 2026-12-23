@@ -17,8 +17,7 @@ dependencies = [
     "pillow>=11.0",
     "onnxruntime>=1.20",
     "opencv-python-headless>=4.10",
-    # Estimativa de idade: mesmos pesos (age-v1.onnx, CC0) com alinhamento e
-    # pós-processamento oficiais (MIT). O pacote instala dlib-bin e modelos embutidos.
+
     "age-and-gender>=2.0",
     "rapidocr>=3.10.1",
 ]

@@ -5,15 +5,14 @@ Uso:
     python scripts/download_models.py            # baixa o que falta e verifica hashes
     python scripts/download_models.py --check    # só verifica (exit 1 se faltar)
 
-Fontes e licenças (detalhes em docs/MODEL_SELECTION.md):
+Fontes e licenças (detalhes em models/manifest.json, na raiz do projeto):
 - face_detection_yunet_2023mar.onnx : YuNet (opencv/opencv_zoo, MIT) — detecção facial no servidor.
 - minifasnet_v2.onnx                : Silent-Face MiniFASNet V2 (Apache-2.0), conversão ONNX oficial
                                       de garciafido/minifasnet-v2-anti-spoofing-onnx no Hugging Face.
 - age-v1.onnx NÃO é baixado aqui: o pacote PyPI `age-and-gender` (MIT, modelos CC0) embute
   exatamente esse arquivo junto com o alinhamento facial oficial — é ele quem o fornece.
 
-Os pesos NÃO são versionados no Git (.gitignore). Este script é a forma suportada
-de obtê-los; o Dockerfile o executa durante o build.
+O Dockerfile executa este script durante o build para preparar os pesos da API.
 """
 
 from __future__ import annotations
@@ -27,7 +26,6 @@ from pathlib import Path
 MODELOS_DIR = Path(__file__).resolve().parents[1] / "models"
 TIMEOUT_S = 120
 
-# sha256 em branco = primeira execução ainda não fixou o hash (aviso, não falha)
 ALVOS = [
     {
         "arquivo": "face_recognition_sface_2021dec.onnx",

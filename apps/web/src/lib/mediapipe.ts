@@ -25,8 +25,6 @@ export interface TelemetriaLandmarks {
   piscando: boolean;
   bocaAberta: boolean;
   desvioHorizontalCabeca: number;
-  /** Maior desvio horizontal do nariz em relação ao centro do quadro,
-   *  normalizado pela largura do rosto (fração 0..2). */
   desvioCentroQuadro: number;
   totalLandmarks: number;
 }
@@ -39,10 +37,6 @@ interface ModelosVisao {
 let promessaModelos: Promise<ModelosVisao> | null = null;
 let canvasIluminacao: HTMLCanvasElement | null = null;
 
-/**
- * Carrega FaceDetector e FaceLandmarker usando exclusivamente arquivos locais
- * em /wasm e /models (sem chamadas a CDNs externos em runtime).
- */
 export function carregarModelosNavegador(): Promise<ModelosVisao> {
   if (!promessaModelos) {
     promessaModelos = (async () => {
@@ -190,7 +184,6 @@ export function extrairTelemetriaLandmarks(
   const eyeBlinkRight = obterScore("eyeBlinkRight");
   const jawOpen = obterScore("jawOpen");
 
-  // Nariz (1), olho esquerdo externo (33), olho direito externo (263)
   const nariz = landmarks[1];
   const olhoEsq = landmarks[33];
   const olhoDir = landmarks[263];
@@ -201,8 +194,6 @@ export function extrairTelemetriaLandmarks(
     desvioHorizontalCabeca = (nariz.x - meioOlhosX) / larguraOlhos;
   }
 
-  // Desvio do nariz em relação ao centro do quadro (0..1) normalizado pela
-  // largura do rosto estimada pelos próprios landmarks (resulta em fração 0..2)
   let desvioCentroQuadro = 0;
   if (nariz) {
     let minX = nariz.x;

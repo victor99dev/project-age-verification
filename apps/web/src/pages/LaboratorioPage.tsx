@@ -53,19 +53,16 @@ function sortearDesafio(atual?: DesafioLiveness["id"]): DesafioLiveness {
 export function LaboratorioPage() {
   const [aba, setAba] = useState<AbaLaboratorio>("face");
 
-  // Estado da câmera e modelos locais
   const [cameraAtiva, setCameraAtiva] = useState(false);
   const [carregandoModelos, setCarregandoModelos] = useState(false);
   const [erroCamera, setErroCamera] = useState<string | null>(null);
   const [qualidade, setQualidade] = useState<QualidadePreliminar | null>(null);
   const [telemetria, setTelemetria] = useState<TelemetriaLandmarks | null>(null);
 
-  // Estado Estimativa Facial
   const [enviandoFace, setEnviandoFace] = useState(false);
   const [resultadoFace, setResultadoFace] = useState<RespostaLaboratorioFace | null>(null);
   const [erroFace, setErroFace] = useState<string | null>(null);
 
-  // Estado Prova de Vida
   const [desafio, setDesafio] = useState<DesafioLiveness>(() => sortearDesafio());
   const [capturandoLiveness, setCapturandoLiveness] = useState(false);
   const [progressoFrames, setProgressoFrames] = useState(0);
@@ -74,7 +71,6 @@ export function LaboratorioPage() {
     useState<RespostaLaboratorioLiveness | null>(null);
   const [erroLiveness, setErroLiveness] = useState<string | null>(null);
 
-  // Estado Documento (OCR)
   const [tipoDocumentoOpcional, setTipoDocumentoOpcional] =
     useState<TipoDocumentoOpcional>("auto");
   const [arquivoDocumento, setArquivoDocumento] = useState<Blob | File | null>(null);
@@ -91,7 +87,6 @@ export function LaboratorioPage() {
   const ultimoOlhoFechadoRef = useRef(false);
   const modelosRef = useRef<Awaited<ReturnType<typeof carregarModelosNavegador>> | null>(null);
 
-  // Acumulador de evidências da prova de vida (ativo apenas durante a captura de frames)
   const evidenciasCapturaRef = useRef<
     (EvidenciasLiveness & { landmarksObservados: number }) | null
   >(null);
@@ -173,7 +168,6 @@ export function LaboratorioPage() {
     };
   }, [previewDocumentoUrl]);
 
-  // Loop de inferência leve no navegador (~4.5 fps / 220ms) para não bloquear a thread principal
   useEffect(() => {
     if (!cameraAtiva) return;
 
@@ -218,7 +212,6 @@ export function LaboratorioPage() {
               }
             }
 
-            // Desenha overlay do bbox
             if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
               canvas.width = video.videoWidth;
               canvas.height = video.videoHeight;
@@ -238,7 +231,6 @@ export function LaboratorioPage() {
               }
             }
           } catch {
-            // Ignora frame isolado se o vídeo ainda estiver estabilizando
           }
         }
       }
@@ -312,7 +304,6 @@ export function LaboratorioPage() {
         }
       }
 
-      // Evidências medidas no navegador; omitidas se nenhum frame teve landmarks
       const evidencias = evidenciasCapturaRef.current;
       const evidenciasJson: string | undefined =
         evidencias && evidencias.landmarksObservados > 0
@@ -470,7 +461,6 @@ export function LaboratorioPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Coluna da webcam e pré-análise MediaPipe */}
         <section className="space-y-4 lg:col-span-7">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -539,7 +529,6 @@ export function LaboratorioPage() {
               )}
             </div>
 
-            {/* Indicadores preliminares do navegador */}
             <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
               <div className="rounded-lg bg-slate-50 p-2.5">
                 <span className="block text-slate-500">Rostos</span>
@@ -583,7 +572,6 @@ export function LaboratorioPage() {
           </div>
         </section>
 
-        {/* Coluna de ação e resultados reais do backend */}
         <section className="space-y-4 lg:col-span-5">
           {aba === "face" ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">

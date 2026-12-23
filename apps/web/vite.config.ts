@@ -7,10 +7,6 @@ import tailwindcss from "@tailwindcss/vite";
 
 const raizWeb = path.dirname(fileURLToPath(import.meta.url));
 
-/**
- * Copia os arquivos WASM do @mediapipe/tasks-vision para public/wasm/
- * garantindo execução 100% local (sem CDN em runtime).
- */
 function copyMediaPipeWasm(): Plugin {
   const copiar = () => {
     const origem = path.resolve(raizWeb, "node_modules/@mediapipe/tasks-vision/wasm");
@@ -41,7 +37,6 @@ function copyMediaPipeWasm(): Plugin {
   };
 }
 
-// Dashboard da plataforma — porta 3000 (spec §18)
 export default defineConfig({
   plugins: [react(), tailwindcss(), copyMediaPipeWasm()],
   server: {

@@ -16,13 +16,8 @@ import numpy as np
 from domain.laboratorio import SinaisServidor
 from infrastructure.ia.qualidade import tamanho_minimo_rosto
 
-# Largura padrão das miniaturas usadas nas métricas de luz e movimento.
 _LARGURA_MINIATURA = 160
-# Limiar de escuridão (0..255) para considerar pixel "escuro" (íris, cavidade
-# oral, linha de pestanas) nas heurísticas de olho e boca.
 _LIMIAR_ESCURO = 60
-# Olho considerado fechado quando a proporção de pixels escuros cai para
-# <= 55% do máximo observado na própria sequência (referência "olho aberto").
 _RATIO_FECHADO = 0.55
 
 
@@ -83,7 +78,6 @@ def _contar_piscadas(
             return [False] * len(razoes)
         return [valor <= _RATIO_FECHADO * referencia for _, valor in sorted(razoes.items())]
 
-    # Piscada = transição aberto -> fechado -> aberto (ou terminar fechada).
     seq_esq = sequencia(olhos_esq)
     seq_dir = sequencia(olhos_dir)
     fechado = [e and d for e, d in zip(seq_esq, seq_dir, strict=False)]
@@ -135,7 +129,6 @@ def _variacao_boca(
         razoes.append(_proporcao_escura(cinza[y0:y1, x0:x1]))
     if len(razoes) < 2:
         return 0.0
-    # Normaliza pela maior razão observada para reduzir efeito de iluminação.
     referencia = max(razoes)
     if referencia <= 0:
         return 0.0

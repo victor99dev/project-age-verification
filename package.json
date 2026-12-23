@@ -2,7 +2,7 @@
   "name": "age-verification",
   "private": true,
   "version": "0.1.0",
-  "description": "POC de plataforma web brasileira de aferição etária (Age Verification as a Service)",
+  "description": "Projeto de estudo sobre aferição etária na web",
   "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=22"

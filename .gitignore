@@ -1,4 +1,3 @@
-# Node / pnpm
 node_modules/
 /test-results/
 /playwright-report/
@@ -7,7 +6,6 @@ build/
 .vite/
 *.tsbuildinfo
 
-# Python
 __pycache__/
 *.py[cod]
 .venv/
@@ -15,7 +13,6 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# Modelos baixados (pesos — não versionar)
 models/**/*.onnx
 models/**/*.bin
 models/**/*.tflite
@@ -23,14 +20,12 @@ models/**/*.pb
 models/**/*.pth
 !models/manifest.json
 
-# Ambiente e segredos
 .env
 .env.local
 .env.*.local
 *.pem
 *.key
 
-# Dados e logs
 *.log
 logs/
 coverage/
@@ -39,10 +34,8 @@ htmlcov/
 *.db
 *.sqlite3
 
-# Docker / infra
 infra/data/
 
-# Sistema / IDE
 .DS_Store
 Thumbs.db
 .idea/

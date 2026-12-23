@@ -16,7 +16,6 @@ import numpy as np
 
 from domain.laboratorio import ModeloIndisponivel, RostoDetecado
 
-# score 0.6: mesmo limiar do exemplo oficial do YuNet; NMS 0.3; 5000 candidatos.
 _SCORE_MINIMO = 0.6
 _NMS = 0.3
 _TOP_K = 5000
@@ -39,7 +38,7 @@ class DetectorFacial:
             self._detetor = cv2.FaceDetectorYN.create(
                 str(caminho), "", (320, 320), _SCORE_MINIMO, _NMS, _TOP_K
             )
-        except cv2.error as erro:  # pragma: no cover - corrompido/incompatível
+        except cv2.error as erro:  # pragma: no cover
             raise ModeloIndisponivel(f"Falha ao carregar YuNet ({caminho.name}): {erro}") from erro
         self._lock = threading.Lock()
 
@@ -53,7 +52,6 @@ class DetectorFacial:
             return []
         rostos: list[RostoDetecado] = []
         for linha in faces:
-            # Linha do YuNet: [x, y, w, h, 5 landmarks x 2, score] = 15 valores.
             pontos = tuple(
                 (float(linha[4 + 2 * i]), float(linha[5 + 2 * i])) for i in range(5)
             )
@@ -67,7 +65,6 @@ class DetectorFacial:
                     pontuacao=float(linha[14]),
                 )
             )
-        # Maior rosto primeiro: em empates de cena, estima-se sobre o mais próximo.
         rostos.sort(key=lambda r: r.largura * r.altura, reverse=True)
         return rostos
 

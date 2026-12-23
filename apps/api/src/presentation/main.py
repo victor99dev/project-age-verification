@@ -28,10 +28,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="Age Verification API",
         version="0.1.0",
-        description=(
-            "API da POC de aferição etária. "
-            "Experimenta e não certificada — consulte docs/KNOWN_LIMITATIONS.md."
-        ),
+        description="API experimental do projeto de estudo sobre aferição etária na web.",
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",
@@ -65,8 +62,6 @@ def create_app() -> FastAPI:
 
     app.include_router(v1_router, prefix="/api/v1")
 
-    # Erros do Laboratório no formato do contrato do frontend
-    # ({"erro": <codigo>, "detalhe": <msg>}): 422 entrada, 503 modelo.
     app.add_exception_handler(ImagemInvalida, tratar_imagem_invalida)
     app.add_exception_handler(ModeloIndisponivel, tratar_modelo_indisponivel)
 

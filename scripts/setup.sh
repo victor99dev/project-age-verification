@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# =====================================================================
-# Age Verification POC — setup (Linux / macOS)
-# Uso: ./scripts/setup.sh [--dev]
-#   --dev : apenas prepara o ambiente (instala dependências locais)
-#   padrão: prepara e inicia com docker compose up --build
-# =====================================================================
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -112,7 +112,6 @@ export async function enviarEstimativaFacial(frame: Blob): Promise<RespostaLabor
   return tratarResposta<RespostaLaboratorioFace>(resposta);
 }
 
-/** Sinais medidos no navegador durante a captura dos frames da prova de vida. */
 export interface EvidenciasLiveness {
   piscadas: number;
   boca_aberta: boolean;

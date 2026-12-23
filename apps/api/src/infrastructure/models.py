@@ -23,7 +23,6 @@ class Aplicacao(Base):
 
     id: Mapped[str] = mapped_column(String(40), primary_key=True, default=_novo_id)
     nome: Mapped[str] = mapped_column(String(120), nullable=False)
-    # API Key armazenada apenas como hash (nunca em texto puro)
     chave_api_hash: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
     chave_api_prefixo: Mapped[str] = mapped_column(String(16), nullable=False)
     dominios_autorizados: Mapped[list] = mapped_column(JSON, nullable=False, default=list)

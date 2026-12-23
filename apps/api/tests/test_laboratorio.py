@@ -1,9 +1,7 @@
 """Testes dos endpoints do Laboratório (Fases 2 e 3) com inferência real.
 
-Usa as amostras oficiais do autor do MiniFASNet V2 como fixtures
-(``image_T1`` real; ``image_F1`` impresso; ``image_F2`` tela — ver
-``docs/MODEL_SELECTION.md``). Nenhum mock de IA: os modelos ONNX são
-executados de verdade.
+Executa inferência ONNX com as amostras do MiniFASNet V2 como fixtures:
+``image_T1`` real, ``image_F1`` impressa e ``image_F2`` na tela.
 """
 
 from __future__ import annotations
@@ -30,11 +28,6 @@ def _sequencia_frames(nome: str, quantidade: int) -> list[tuple]:
     ]
 
 
-# ---------------------------------------------------------------------------
-# Fase 2 — estimativa facial
-# ---------------------------------------------------------------------------
-
-
 def test_face_estima_idade_em_rosto_real(client: TestClient) -> None:
     """Rosto real (T1) produz idade na faixa adulta e qualidade apta."""
     resposta = client.post(
@@ -46,7 +39,6 @@ def test_face_estima_idade_em_rosto_real(client: TestClient) -> None:
 
     assert corpo["resultado"] == "experimental"
     assert isinstance(corpo["idade_estimada"], (int, float))
-    # Amostra do autor: adulto jovem — a estimativa cai fora da infância.
     assert corpo["idade_estimada"] >= 18
     assert corpo["faixa_etaria"] is not None
     assert corpo["limiar"] == 18
@@ -61,7 +53,6 @@ def test_face_estima_idade_em_rosto_real(client: TestClient) -> None:
 
 def test_face_sem_rosto_retorna_inconclusivo(client: TestClient) -> None:
     """Imagem válida sem rosto: 200 com resultado inconclusivo e motivo."""
-    # PNG preto 320x240 gerado em memória (bytes válidos, sem rosto).
     import io
 
     from PIL import Image
@@ -118,11 +109,6 @@ def test_face_rejeita_arquivo_vazio(client: TestClient) -> None:
     )
     assert resposta.status_code == 422
     assert resposta.json()["erro"] == "imagem_invalida"
-
-
-# ---------------------------------------------------------------------------
-# Fase 3 — prova de vida
-# ---------------------------------------------------------------------------
 
 
 def test_liveness_rejeita_poucos_frames(client: TestClient) -> None:
@@ -236,13 +222,7 @@ def test_liveness_evidencias_do_navegador_contam(client: TestClient) -> None:
     corpo = resposta.json()
     assert corpo["desafio_concluido"] is True
     assert corpo["analise_temporal"]["piscadas"] == 3
-    # anti-spoofing aprovado + desafio concluído + todos os frames úteis
     assert corpo["resultado"] == "aprovado_experimental"
-
-
-# ---------------------------------------------------------------------------
-# Integração
-# ---------------------------------------------------------------------------
 
 
 def test_endpoints_expostos_no_openapi(client: TestClient) -> None:

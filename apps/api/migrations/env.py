@@ -9,7 +9,7 @@ from sqlalchemy import engine_from_config, pool
 
 from infrastructure.config import get_settings
 from infrastructure.database import Base
-from infrastructure import models, sessoes  # noqa: F401  (registra tabelas no metadata)
+from infrastructure import models, sessoes  # noqa: F401
 
 config = context.config
 

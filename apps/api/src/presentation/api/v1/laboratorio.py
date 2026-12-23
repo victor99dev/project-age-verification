@@ -36,11 +36,6 @@ _MIN_INTERVALO_MS = 100
 _MAX_INTERVALO_MS = 2000
 
 
-# ---------------------------------------------------------------------------
-# Handlers de erro (formato do contrato: {"erro": <codigo>, "detalhe": <msg>})
-# ---------------------------------------------------------------------------
-
-
 async def tratar_imagem_invalida(_request: Request, erro: ImagemInvalida) -> JSONResponse:
     """422 para qualquer entrada rejeitada pela validação de domínio."""
     return JSONResponse(
@@ -56,9 +51,6 @@ async def tratar_modelo_indisponivel(_request: Request, erro: ModeloIndisponivel
         status_code=503,
         content={"erro": "modelo_indisponivel", "detalhe": str(erro)},
     )
-
-
-# ---------------------------------------------------------------------------
 
 
 async def _ler_upload(arquivo: UploadFile, codigo: str) -> bytes:
@@ -131,8 +123,6 @@ async def endpoint_prova_de_vida(
         await _ler_upload(frame, "frame_invalido") for frame in frames
     ]
 
-    # Evidências do navegador são JSON serializado; malformadas viram None
-    # dentro do caso de uso (o backend cai para os sinais próprios).
     if evidencias is not None:
         try:
             json.loads(evidencias)
