@@ -1,0 +1,35 @@
+# Contexto de build: raiz do monorepo (apps/web e apps/demo-client)
+.git/
+.gitignore
+
+# Dependências locais (instaladas dentro da imagem)
+node_modules/
+apps/*/node_modules/
+packages/*/node_modules/
+apps/*/dist/
+packages/*/dist/
+
+# Backend Python (contexto separado: apps/api)
+apps/api/.venv/
+apps/api/__pycache__/
+apps/api/src/**/__pycache__/
+apps/api/tests/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Pesos de modelos (baixados, não versionados)
+models/**/*.onnx
+models/**/*.bin
+models/**/*.tflite
+models/**/*.task
+
+# Documentação e ferramentas (não necessárias na imagem)
+docs/
+*.md
+.prettierignore
+.prettierrc*

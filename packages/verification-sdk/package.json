@@ -1,0 +1,27 @@
+{
+  "name": "@age-verification/verification-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SDK JavaScript de integração da plataforma de aferição etária",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/index.global.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs,iife --global-name AgeVerification --dts --clean --minify",
+    "dev": "tsup src/index.ts --format esm,cjs,iife --global-name AgeVerification --dts --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@age-verification/shared-types": "workspace:*",
+    "@age-verification/verification-widget": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}

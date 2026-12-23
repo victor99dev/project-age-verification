@@ -1,0 +1,31 @@
+{
+  "name": "@age-verification/verification-widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Widget de verificação de idade (modal reutilizável) para aplicações externas",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs,iife --global-name AgeVerificationWidget --dts --clean --minify",
+    "dev": "tsup src/index.ts --format esm,cjs,iife --global-name AgeVerificationWidget --dts --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@age-verification/shared-types": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}

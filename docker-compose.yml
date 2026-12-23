@@ -1,0 +1,92 @@
+name: age-verification
+
+# =====================================================================
+# Age Verification POC — execução local única:
+#   docker compose up --build
+#
+# Serviços:
+#   Dashboard  → http://localhost:3000
+#   Demo       → http://localhost:3001
+#   API        → http://localhost:8000  (Swagger: /docs)
+# =====================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-age_verification}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-age_verification}
+      POSTGRES_DB: ${POSTGRES_DB:-age_verification}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-age_verification} -d ${POSTGRES_DB:-age_verification}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      API_ENV: ${API_ENV:-development}
+      DASHBOARD_ADMIN_KEY: ${DASHBOARD_ADMIN_KEY:-local-dashboard-key}
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      API_CORS_ORIGINS: ${API_CORS_ORIGINS:-http://localhost:3000,http://localhost:3001}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-age_verification}:${POSTGRES_PASSWORD:-age_verification}@postgres:5432/${POSTGRES_DB:-age_verification}
+      IDADE_MINIMA_PADRAO: ${IDADE_MINIMA_PADRAO:-18}
+      MARGEM_DECISAO_ANOS: ${MARGEM_DECISAO_ANOS:-2}
+      VERIFICACAO_EXPIRACAO_MINUTOS: ${VERIFICACAO_EXPIRACAO_MINUTOS:-15}
+      JWT_EXPIRACAO_MINUTOS: ${JWT_EXPIRACAO_MINUTOS:-30}
+      UPLOAD_TAMANHO_MAX_MB: ${UPLOAD_TAMANHO_MAX_MB:-8}
+      RATE_LIMIT_VERIFICACOES_POR_MINUTO: ${RATE_LIMIT_VERIFICACOES_POR_MINUTO:-20}
+      # Laboratório experimental (Fases 2 e 3)
+      QUALIDADE_TAMANHO_ROSTO_MIN_PX: ${QUALIDADE_TAMANHO_ROSTO_MIN_PX:-110}
+      QUALIDADE_NITIDEZ_MIN: ${QUALIDADE_NITIDEZ_MIN:-40.0}
+      QUALIDADE_ILUMINACAO_MIN: ${QUALIDADE_ILUMINACAO_MIN:-45}
+      QUALIDADE_ILUMINACAO_MAX: ${QUALIDADE_ILUMINACAO_MAX:-235}
+      LIVENESS_LIMIAR_PADRAO: ${LIVENESS_LIMIAR_PADRAO:-0.75}
+      LIVENESS_MIN_FRAMES_UTEIS: ${LIVENESS_MIN_FRAMES_UTEIS:-6}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  demo:
+    build:
+      context: .
+      dockerfile: apps/demo-client/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
